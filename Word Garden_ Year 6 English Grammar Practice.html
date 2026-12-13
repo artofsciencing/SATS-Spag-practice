@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Word Garden: Year 6 English Grammar Practice</title>
+<meta name="claude:search" content="A calm Year 6 SATs grammar practice game with no timer and no lost points. Six garden beds cover word classes, subordinate clauses, verb forms, apostrophes and speech, sentence types and Standard English. Hints, second tries, stars and an I can do this summary.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f1e8;--card:#fff;--ink:#27302a;--mute:#66705f;--line:#dcd8c6;--acc:#4a7c2f;--accT:#fff;--sun:#d99a1c;--ok:#1b7f4b;--okBg:#e1f2d9;--soft:#fff1cf;--bad:#8a5a1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171c14;--card:#202819;--ink:#ecf0e4;--mute:#a7b39a;--line:#37422d;--acc:#8fd05f;--accT:#10160a;--sun:#f0bd4a;--ok:#8fd05f;--okBg:#25381a;--soft:#3a3218;--bad:#e8b866;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171c14;--card:#202819;--ink:#ecf0e4;--mute:#a7b39a;--line:#37422d;--acc:#8fd05f;--accT:#10160a;--sun:#f0bd4a;--ok:#8fd05f;--okBg:#25381a;--soft:#3a3218;--bad:#e8b866;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;min-height:100vh}
+main{max-width:540px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:1.75rem;line-height:1.15;margin:.2em 0 .4em}
+h2{font-size:1.3rem;line-height:1.4;margin:0 0 .6em}
+p{margin:.5em 0}
+.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.path{display:flex;gap:6px;align-items:center;margin:4px 0 16px;flex-wrap:wrap}
+.st{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.st.done{background:var(--acc)}
+.st.now{background:var(--sun);width:20px;height:20px;box-shadow:0 0 0 3px var(--soft)}
+.stars{color:var(--sun);letter-spacing:2px}
+.btn,.opt{display:block;width:100%;padding:14px;margin:8px 0;border:2px solid var(--acc);border-radius:12px;background:var(--acc);color:var(--accT);font:inherit;font-weight:700;cursor:pointer;text-align:center}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.opt{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:500;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.miss{opacity:.45;border-style:dashed}
+.opt.right{border-color:var(--ok);background:var(--okBg);opacity:1}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.say{padding:12px 14px;border-radius:12px;margin-top:10px;background:var(--soft)}
+.say.ok{background:var(--okBg)}
+.tip{border-left:4px solid var(--sun);padding:8px 12px;margin:10px 0;background:var(--soft);border-radius:0 10px 10px 0}
+.row{display:flex;justify-content:space-between;gap:10px;margin:9px 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+</style>
+</head>
+<body>
+<main><div id="app"></div></main>
+<script>
+var A=[
+{n:"Word classes",tip:"A noun names a person, place or thing. A verb is an action or state. An adjective describes a noun. An adverb tells us how, when or where an action happens. Many end in -ly, such as patiently."},
+{n:"Subordinate clauses",tip:"A subordinate clause has its own subject and verb but cannot stand alone. It starts with a word like although, because, when or if. Pick the whole clause, not just the first word."},
+{n:"Verb forms and agreement",tip:"Present perfect is has or have plus a past participle (has finished, have seen). A singular subject takes has, is, was. A plural subject takes have, are, were. A collective noun like team or class is usually singular."},
+{n:"Apostrophes and speech",tip:"Singular owner: teacher’s book. Plural owner not ending in s: children’s coats. It’s means it is or it has, but its shows ownership. In speech, put the speech marks around the spoken words, and put the ? or ! inside them."},
+{n:"Sentence types",tip:"Declarative gives a statement. Interrogative asks a question. Imperative gives an order or instruction, often with no subject. Exclamative starts with What or How and shows strong feeling, like What a day it was!"},
+{n:"Standard English",tip:"Use I, he, she, we, they as subjects, even in pairs. Test it by saying the sentence with only one person: I went to the park. Also use did, not done, and seen only after have or has."}
+];
+var Q=[
+{a:0,q:"Sam waited patiently for the bus. What word class is patiently?",o:["Noun","Verb","Adjective","Adverb"],c:3,h:"Ask: how did Sam wait?",e:"Patiently tells us how Sam waited, so it is an adverb."},
+{a:0,q:"Which word is an adverb? The tired children walked slowly home.",o:["tired","children","slowly","home"],c:2,h:"Which word tells you how they walked?",e:"Slowly describes the verb walked, so it is an adverb."},
+{a:0,q:"Which word is a noun? The brave firefighter acted quickly.",o:["brave","firefighter","acted","quickly"],c:1,h:"Look for the person.",e:"Firefighter names a person, so it is a noun."},
+{a:1,q:"Which is the subordinate clause? Although the weather was becoming dangerous, the climbers carried on.",o:["Although","although the weather was becoming dangerous","the climbers carried on","the weather was becoming dangerous"],c:1,h:"The clause starts with the conjunction and goes up to the comma.",e:"The whole clause is although the weather was becoming dangerous. It cannot stand alone."},
+{a:1,q:"Which is the subordinate clause? We stayed inside because it was raining.",o:["We stayed inside","because it was raining","because","it was raining"],c:1,h:"Find the part that begins with because and could not be a sentence alone.",e:"Because it was raining is the subordinate clause, and it includes the word because."},
+{a:1,q:"Which word group is a subordinate clause?",o:["When the bell rang","The bell rang loudly","Running to class","After lunch"],c:0,h:"It needs a subject and a verb, and it should feel unfinished.",e:"When the bell rang has a subject and verb but leaves us waiting for more, so it is subordinate."},
+{a:2,q:"Choose the correct word: She ___ finished her homework.",o:["have","has","having","are"],c:1,h:"She is singular. Present perfect is has or have plus a past participle.",e:"She is singular, so we write she has finished."},
+{a:2,q:"Choose the correct word: The team ___ won the match.",o:["have","has","are","were"],c:1,h:"A team is one group, so treat it as singular.",e:"Team is a collective noun used as singular: the team has won."},
+{a:2,q:"Choose the correct word: I have ___ that film before.",o:["saw","see","seen","seeing"],c:2,h:"After have, use a past participle.",e:"After have we use the past participle: I have seen."},
+{a:3,q:"Which is correct? The ___ coats are on the pegs. (more than one child)",o:["childrens’","children’s","childrens","childrens’s"],c:1,h:"Children is already plural. Add apostrophe plus s.",e:"Children is a plural that does not end in s, so we add ’s: children’s."},
+{a:3,q:"Which is correct? ___ raining outside, so take a coat.",o:["Its","It’s","Its’","Is"],c:1,h:"Can you say it is in that gap?",e:"It’s means it is. Its without an apostrophe shows ownership."},
+{a:3,q:"Which sentence uses speech marks correctly?",o:["“Where are you going.” asked Mum.","“Where are you going?” asked Mum.","“Where are you going”? asked Mum.","Where are you going? asked Mum."],c:1,h:"The question mark goes inside the speech marks, with a small a after.",e:"The spoken words and their question mark sit inside the speech marks."},
+{a:3,q:"Which is correct? The ___ book was left on the desk. (one teacher)",o:["teachers’","teacher’s","teachers","teachers’s"],c:1,h:"One teacher means the apostrophe goes before the s.",e:"One owner, so teacher’s."},
+{a:4,q:"What type of sentence is: Put your pencils down.",o:["Declarative","Interrogative","Exclamative","Imperative"],c:3,h:"Is it giving an order?",e:"It is a command, so it is imperative."},
+{a:4,q:"What type of sentence is: What a beautiful painting that is!",o:["Declarative","Interrogative","Exclamative","Imperative"],c:2,h:"It starts with What and shows strong feeling.",e:"It starts with What, has a verb and shows strong feeling, so it is exclamative."},
+{a:4,q:"What type of sentence is: Have you finished your book?",o:["Declarative","Interrogative","Exclamative","Imperative"],c:1,h:"It asks something.",e:"It asks a question, so it is interrogative."},
+{a:5,q:"Which is Standard English? ___ went to the park.",o:["Me and my brother","My brother and me","My brother and I","Me brother and I"],c:2,h:"Take the brother away. Would you say Me went?",e:"I is the subject, so My brother and I went to the park."},
+{a:5,q:"Which sentence is Standard English?",o:["Her and Sam are best friends.","She and Sam are best friends.","Sam and her is best friends.","Sam and her are best friends."],c:1,h:"Take Sam away. Would you say Her is a best friend?",e:"She is a subject pronoun, so She and Sam are best friends."},
+{a:5,q:"Which sentence is Standard English?",o:["I done my homework.","I did my homework.","I seen the film.","I has my homework."],c:1,h:"Done and seen need have or has before them.",e:"The simple past is did. We would write I have done or I did."},
+{a:0,q:"Which word is a verb? The old dog barked loudly at the postman.",o:["old","dog","barked","loudly"],c:2,h:"Which word is the action?",e:"Barked is the action, so it is the verb. Loudly is an adverb."},
+{a:0,q:"What word class is gentle in this sentence? The gentle breeze cooled the room.",o:["Noun","Adjective","Adverb","Verb"],c:1,h:"Which noun is it describing?",e:"Gentle describes the noun breeze, so it is an adjective."},
+{a:0,q:"Which sentence uses fast as an adverb?",o:["The fast train arrived.","She ran fast to the gate.","Fast food is quick.","He is a fast runner."],c:1,h:"An adverb tells us how the action is done.",e:"Fast tells us how she ran, so it is an adverb. In the other sentences it describes a noun."},
+{a:0,q:"Which word is an adjective? The enormous whale swam gracefully.",o:["enormous","whale","swam","gracefully"],c:0,h:"Which word describes the whale?",e:"Enormous describes the noun whale, so it is an adjective."},
+{a:1,q:"Which is the subordinate clause? If you finish early, you can read quietly.",o:["If you finish early","you can read quietly","If","finish early"],c:0,h:"It begins with the conjunction and could not stand alone.",e:"If you finish early cannot stand alone, so it is the subordinate clause."},
+{a:1,q:"Which word group could stand on its own as a sentence?",o:["Because it was late","We went home","While the kettle boiled","Unless you hurry"],c:1,h:"Three of these leave you waiting for more.",e:"We went home is a main clause. The others begin with a conjunction and are subordinate."},
+{a:1,q:"Tick the sentence that contains a subordinate clause.",o:["The children ran across the field.","Mum waved and we waved back.","She smiled because the sun came out.","Please close the window."],c:2,h:"Look for a conjunction like because, when or if.",e:"Because the sun came out is a subordinate clause."},
+{a:1,q:"Which conjunction completes the sentence? We took umbrellas ___ the sky looked grey.",o:["because","but","or","until"],c:0,h:"Which word gives the reason?",e:"Because gives the reason for taking umbrellas."},
+{a:2,q:"Choose the correct verb: The flock of birds ___ flying south.",o:["is","are","were","have"],c:0,h:"A flock is one group.",e:"Flock is a collective noun used as singular: the flock is flying."},
+{a:2,q:"Which sentence is in the present perfect?",o:["She walks to school.","She walked to school.","She has walked to school.","She will walk to school."],c:2,h:"Look for has or have plus a past participle.",e:"She has walked uses has plus the past participle walked."},
+{a:2,q:"Choose the correct verb: The children ___ eaten all the cake.",o:["has","have","is","was"],c:1,h:"Children is plural.",e:"Children is plural, so we write the children have eaten."},
+{a:2,q:"Choose the correct form: They have ___ their lunch.",o:["ate","eat","eaten","eating"],c:2,h:"After have, use the past participle.",e:"Have eaten is present perfect."},
+{a:3,q:"Which sentence is punctuated correctly?",o:["“Lets go to the park,” said Dan.","“Let’s go to the park,” said Dan.","“Lets’ go to the park,” said Dan.","“Let’s go to the park”, said Dan."],c:1,h:"Let’s means let us. The comma goes inside the speech marks.",e:"Let’s needs an apostrophe for the missing u, and the comma sits inside the speech marks."},
+{a:3,q:"Which is correct? The two ___ bags were heavy. (two girls)",o:["girl’s","girls’","girls","girls’s"],c:1,h:"More than one girl, and it ends in s already.",e:"A plural ending in s takes the apostrophe after the s: girls’."},
+{a:3,q:"Which sentence uses its correctly?",o:["The cat licked it’s paw.","The cat licked its paw.","The cat licked its’ paw.","The cat licked it paw."],c:1,h:"Can you swap in it is? If not, there is no apostrophe.",e:"Its shows ownership and has no apostrophe. It’s means it is."},
+{a:3,q:"Which sentence has the correct punctuation?",o:["Mum said “Dinner is ready.”","Mum said, “Dinner is ready.”","Mum said, Dinner is ready.","Mum said “Dinner is ready”."],c:1,h:"Put a comma before the opening speech marks.",e:"A comma follows said, and the full stop sits inside the speech marks."},
+{a:4,q:"What type of sentence is: The train leaves at six.",o:["Declarative","Interrogative","Exclamative","Imperative"],c:0,h:"Is it telling us a fact?",e:"It gives a statement, so it is declarative."},
+{a:4,q:"What type of sentence is: How quickly the time has passed!",o:["Declarative","Interrogative","Exclamative","Imperative"],c:2,h:"It begins with How and shows strong feeling.",e:"It starts with How, has a verb and ends with an exclamation mark, so it is exclamative."},
+{a:4,q:"Which sentence is imperative?",o:["Please be quiet in the library.","Are you coming to the library?","The library is quiet.","How quiet the library is!"],c:0,h:"Which one gives an instruction?",e:"Please be quiet is a command, so it is imperative."},
+{a:4,q:"Which sentence is interrogative?",o:["Pass me the salt.","Where did you put my coat?","What a mess you have made!","I put your coat away."],c:1,h:"Which one asks a question?",e:"Where did you put my coat? asks a question, so it is interrogative."},
+{a:5,q:"Which sentence is Standard English?",o:["We was late for school.","We were late for school.","We is late for school.","We been late for school."],c:1,h:"We goes with were.",e:"We takes were, not was."},
+{a:5,q:"Which sentence is Standard English?",o:["Tom and me went swimming.","Tom and I went swimming.","Me and Tom went swimming.","Tom and him went swimming."],c:1,h:"Take Tom away. What do you say?",e:"I went swimming, so Tom and I went swimming."},
+{a:5,q:"Which sentence is Standard English?",o:["I didn’t see nobody.","I didn’t see anybody.","I never seen anybody.","I ain’t seen anybody."],c:1,h:"Do not use two negatives together.",e:"Didn’t already makes it negative, so we use anybody, not nobody."},
+{a:5,q:"Which is correct? Yesterday, the girls ___ to the museum.",o:["gone","went","go","going"],c:1,h:"Yesterday tells you it is the past.",e:"The simple past of go is went."}
+];
+var app=document.getElementById("app"),L,i,tries,hinted,log,ENC=["Nice thinking.","Good work.","Well done for sticking with it.","That is a strong answer.","Lovely work."];
+function sh(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function path(){var h='<div class="path" aria-hidden="true">';for(var k=0;k<L.length;k++)h+='<span class="st'+(k<i?' done':k===i?' now':'')+'"></span>';return h+'</div>'}
+function home(){var h='<h1>Word Garden</h1><div class="card"><p>Grow your grammar, one bed at a time.</p><p>There is no timer and you never lose points. Tap <b>Hint</b> if you are stuck. Each answer earns stars, and you can always try again.</p></div>';
+A.forEach(function(a,k){h+='<button class="btn alt" data-k="'+k+'">'+a.n+'</button>'});
+h+='<button class="btn" id="mx">Mixed garden (20 questions from all 6 beds)</button>';app.innerHTML=h;
+app.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){begin(+b.dataset.k)}});document.getElementById("mx").onclick=function(){begin(-1)}}
+function begin(k){L=Q.filter(function(x){return k<0||x.a===k});if(k<0){sh(L);L=L.slice(0,20)}i=0;log=[];
+if(k<0)return show();
+app.innerHTML='<h1>'+A[k].n+'</h1><div class="card"><div class="mute">Read this first</div><p>'+A[k].tip+'</p></div><button class="btn" id="go">I am ready</button>';document.getElementById("go").onclick=show}
+function show(){var q=L[i];tries=0;hinted=false;q.ord=sh(q.o.map(function(x,k){return k}));
+var h=path()+'<div class="card"><div class="mute">'+A[q.a].n+': question '+(i+1)+' of '+L.length+'</div><h2>'+q.q+'</h2>';
+q.ord.forEach(function(k){h+='<button class="opt" data-k="'+k+'">'+q.o[k]+'</button>'});
+h+='<button class="btn alt" id="hn">Give me a hint</button><div id="fb"></div></div>';app.innerHTML=h;
+app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(b)}});
+document.getElementById("hn").onclick=function(){hinted=true;document.getElementById("fb").innerHTML='<div class="tip"><b>Rule.</b> '+A[q.a].tip+'<br><b>Clue.</b> '+q.h+'</div>'}}
+function pick(b){var q=L[i];if(+b.dataset.k===q.c)return finish(tries===0&&!hinted?3:2,true);
+if(tries===0){tries=1;b.disabled=true;b.classList.add("miss");document.getElementById("fb").innerHTML='<div class="say">Not that one, and that is fine. Have another go. A hint can help.</div>'}
+else finish(1,false)}
+function finish(st,ok){var q=L[i];log.push({a:q.a,s:st});
+app.querySelectorAll(".opt").forEach(function(b){b.disabled=true;if(+b.dataset.k===q.c)b.classList.add("right")});
+document.getElementById("hn").remove();
+document.getElementById("fb").innerHTML='<div class="say'+(ok?' ok':'')+'"><b>'+(ok?ENC[i%ENC.length]:'Let us look at it together.')+'</b> <span class="stars">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</span><br>'+q.e+'</div><button class="btn" id="nx">'+(i===L.length-1?"Finish":"Next")+'</button>';
+var b=document.getElementById("nx");b.focus();b.onclick=function(){i++;if(i>=L.length)end();else show()}}
+function end(){var by={},tot=0;log.forEach(function(l){var o=by[l.a]||(by[l.a]={s:0,n:0});o.s+=l.s;o.n++;tot+=l.s});
+var h='<h1>Garden complete</h1><div class="card"><p><b>'+tot+' of '+log.length*3+' stars</b> <span class="stars">★</span></p><p class="mute">Stars show how much help you needed. Fewer hints next time means more stars, and that is real progress.</p></div><div class="card"><h2>What I can do</h2>';
+Object.keys(by).forEach(function(k){var a=by[k].s/by[k].n,lab=a>=2.5?"I can do this":a>=1.7?"Getting there":"Practise again";h+='<div class="row"><span>'+A[k].n+'</span><b>'+lab+'</b></div>'});
+h+='</div><button class="btn" id="m">Back to the garden</button>';app.innerHTML=h;document.getElementById("m").onclick=home}
+home();
+</script>
+</body>
+</html>
